@@ -33,10 +33,7 @@ button,.btn{font:500 1rem Tajawal,Tahoma,sans-serif;cursor:pointer;border:1.5px 
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));border-radius:99px}
 #status{font-weight:800;min-height:2rem;text-align:center}
 code{direction:ltr;unicode-bidi:isolate;background:var(--line);border-radius:.35rem;padding:.1rem .4rem;font-size:.92em;overflow-wrap:anywhere}
-label{display:block;font-weight:500}
-input{width:100%;font:inherit;padding:.5rem .8rem;border:1.5px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--text)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border:1.5px dashed var(--a);border-radius:.9rem;padding:1rem}
-.check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.6rem 0}
+.check{display:flex;cursor:pointer;gap:.7rem;align-items:flex-start;font-weight:400;margin:.6rem 0}
 .check input{width:1.2rem;height:1.2rem;margin-top:.4rem;flex:none}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding-block:1.5rem 3rem;text-align:center}
 [hidden]{display:none!important}
@@ -121,25 +118,6 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding-block:1.5rem 3re
 </section>
 
 <section class="reveal">
-  <h2>🧪 مختبر الأوامر</h2>
-  <p>اختر مهمة، واكتب بياناتك، وسيتحدث الأمر أمامك.</p>
-  <div class="chips" id="kinds">
-    <button type="button" data-k="try" aria-pressed="true">تجربة أولى</button>
-    <button type="button" data-k="shop" aria-pressed="false">واجهة متجر</button>
-    <button type="button" data-k="mkt" aria-pressed="false">حملة تسويقية</button>
-  </div>
-  <div class="card">
-    <div class="grid">
-      <label>اسم المشروع<input id="name" placeholder="مثال: بن الصباح"></label>
-      <label>ماذا تقدم؟<input id="what" placeholder="مثال: قهوة مختصة"></label>
-      <label>لمن؟ وأين؟<input id="who" placeholder="مثال: الموظفين في مسقط"></label>
-    </div>
-    <pre id="out"></pre>
-    <button class="main" id="copy" type="button">انسخ الأمر</button> <span id="copied" aria-live="polite"></span>
-  </div>
-</section>
-
-<section class="reveal">
   <h2>🛡️ فحص ما قبل الاعتماد</h2>
   <div class="card">
     <label class="check"><input type="checkbox">بدأت بتجربة صغيرة قبل المهمة الكبيرة.</label>
@@ -182,27 +160,6 @@ $('#run').onclick=function(){
 function press(group,btn){$$(group+' button').forEach(function(b){b.setAttribute('aria-pressed',b===btn)})}
 $$('#tabs button').forEach(function(b){b.onclick=function(){press('#tabs',b);$$('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.os})}});
 
-var kind='try';
-function build(){
-  var n=$('#name').value.trim()||'[اسم المشروع]',w=$('#what').value.trim()||'[ما تقدمه]',a=$('#who').value.trim()||'[الجمهور والبلد]';
-  var intro='المشروع: '+n+'\nنقدم: '+w+'\nالجمهور: '+a+'\n\n';
-  var jobs={
-    try:'المطلوب تعريف أولي بالمشروع من ثلاثة أجزاء: وصف قصير، وخمسة أسئلة شائعة، وثلاثة منشورات.',
-    shop:'المطلوب نموذج أولي لواجهة متجر: الرئيسية، وعرض المنتجات، والسلة، والتعريف بنا، والتواصل. لا تربط دفعًا حقيقيًا.',
-    mkt:'المطلوب حملة لأسبوعين: فهم الجمهور، ثم الرسالة الأساسية، ثم أفكار المحتوى ونصوص الإعلانات وتقويم النشر.'
-  };
-  $('#out').textContent='/burst '+intro+jobs[kind]+'\n\nقبل التقسيم، اكتب مرجعًا موحدًا للأسماء والنبرة والبيانات يلتزم به الجميع. شغّل بالتوازي ما لا يعتمد على غيره فقط. لا تخترع معلومات ناقصة. وفي الختام ادمج النتائج واذكر ما اكتمل وما يحتاج مراجعتي.';
-}
-$$('#kinds button').forEach(function(b){b.onclick=function(){press('#kinds',b);kind=b.dataset.k;build();$('#copied').textContent=''}});
-$$('#name,#what,#who').forEach(function(i){i.oninput=function(){build();$('#copied').textContent=''}});
-build();
-
-$('#copy').onclick=function(){
-  var text=$('#out').textContent;
-  function ok(){$('#copied').textContent='✅ تم النسخ'}
-  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();var done=false;try{done=document.execCommand('copy')}catch(e){}t.remove();if(done)ok();else $('#copied').textContent='تعذر النسخ، حدد النص يدويًا'}
-  if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,fallback);else fallback();
-};
 $$('.check input').forEach(function(c){c.onchange=function(){$('#score').textContent='أنجزت '+$$('.check input:checked').length+' من 4'}});
 })();
 </script>
