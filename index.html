@@ -33,8 +33,6 @@ button,.btn{font:500 1rem Tajawal,Tahoma,sans-serif;cursor:pointer;border:1.5px 
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));border-radius:99px}
 #status{font-weight:800;min-height:2rem;text-align:center}
 code{direction:ltr;unicode-bidi:isolate;background:var(--line);border-radius:.35rem;padding:.1rem .4rem;font-size:.92em;overflow-wrap:anywhere}
-.check{display:flex;cursor:pointer;gap:.7rem;align-items:flex-start;font-weight:400;margin:.6rem 0}
-.check input{width:1.2rem;height:1.2rem;margin-top:.4rem;flex:none}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding-block:1.5rem 3rem;text-align:center}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){
@@ -117,16 +115,6 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding-block:1.5rem 3re
   <p class="muted">الميزة متاحة لكل الخطط، ويزيد عدد الأجزاء المتزامنة في الخطط الأكبر.</p>
 </section>
 
-<section class="reveal">
-  <h2>🛡️ فحص ما قبل الاعتماد</h2>
-  <div class="card">
-    <label class="check"><input type="checkbox">بدأت بتجربة صغيرة قبل المهمة الكبيرة.</label>
-    <label class="check"><input type="checkbox">أعرف المتبقي من حصة اشتراكي، فالتوازي يستهلكها أسرع.</label>
-    <label class="check"><input type="checkbox">قرأت كل طلب صلاحية، ولم أمنح تحكمًا بالجهاز دون حاجة.</label>
-    <label class="check"><input type="checkbox">راجعت النتيجة النهائية بنفسي وصححت التعارضات.</label>
-    <p id="score" aria-live="polite">أنجزت 0 من 4</p>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -160,7 +148,6 @@ $('#run').onclick=function(){
 function press(group,btn){$$(group+' button').forEach(function(b){b.setAttribute('aria-pressed',b===btn)})}
 $$('#tabs button').forEach(function(b){b.onclick=function(){press('#tabs',b);$$('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.os})}});
 
-$$('.check input').forEach(function(c){c.onchange=function(){$('#score').textContent='أنجزت '+$$('.check input:checked').length+' من 4'}});
 })();
 </script>
 </body>
